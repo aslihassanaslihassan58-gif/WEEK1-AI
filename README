@@ -1,0 +1,29 @@
+# AI Use-Case Brief: Early Detection of Maize Pests and Diseases
+
+## 1. The problem
+- Smallholder farmers in Kenya lose a large share of their maize to pests and diseases such as fall armyworm, maize lethal necrosis and leaf blight.
+- Most farmers spot the problem too late or misdiagnose it, because there are very few extension officers per farmer.
+- It affects millions of small-scale farming households, and through them national food security and food prices.
+
+## 2. The prediction
+- A farmer takes a photo of a maize leaf or plant with a basic smartphone.
+- The AI predicts which problem it is (e.g. healthy, fall armyworm damage, leaf blight, MLN) and how confident it is.
+- The app then gives simple advice in Swahili or English, such as recommended action and when to call an extension officer.
+
+## 3. The data
+- Labelled leaf and plant photos, each tagged with the correct disease or "healthy".
+- Sources:
+  - Public datasets such as PlantVillage and other open crop-disease image sets.
+  - New photos collected in real Kenyan fields with farmers' phones.
+  - Labels confirmed by agricultural experts (e.g. KALRO or county extension officers).
+- Optional extra data: location, season and weather, since outbreaks follow rainfall and temperature patterns.
+
+## 4. The paradigm
+- **Supervised learning, specifically classification.**
+- Why: we have images with known correct answers (disease labels), and the goal is to put each new image into one of a fixed set of categories.
+- Unsupervised learning would not tell us which disease it is, and reinforcement learning does not fit because there is no sequence of actions and rewards to learn from.
+
+## 5. The risks
+- **Real-world failure and unfairness:** Models trained on clean, lab-style photos often perform badly on blurry, dark or cluttered field photos taken on cheap phones. If it works well only for some regions, crops or phone types, the farmers who most need help get the worst advice.
+- **Harm from wrong answers:** A false "healthy" result could let an outbreak spread. A wrong disease label could lead to wasted money on the wrong pesticide.
+- **Mitigation:** Show confidence scores, send low-confidence cases to a human expert, and test the model on field photos from diverse regions before launch.
